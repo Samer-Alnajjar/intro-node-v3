@@ -1,5 +1,7 @@
 import yargs from 'yargs';
 import { hideBin } from 'yargs/helpers';
+import { newNote, getAllNotes, findNotes, removeNote, removeAllNotes } from './notes.js';
+import {listNotes} from '../../src/utils.js'
 
 const argv = yargs(hideBin(process.argv))
 // angle brackets <> means it is a must have parameter
@@ -9,7 +11,10 @@ const argv = yargs(hideBin(process.argv))
     type: 'string'
   })
 }, async (argv) => {
-  console.log(`Creating a new note with content: ${argv.note}`);
+  const tags = argv.tags ? argv.tags.split(',') : []
+  const note = await newNote(argv.note, tags)
+  console.log(`Creating a new note with content:`);
+  console.log(note);
 })
 .option('tags', {
   alias: 't',
@@ -17,7 +22,9 @@ const argv = yargs(hideBin(process.argv))
   description: 'tags to add to the note'
 })
 .command('all', 'get all notes', () => {}, async (argv) => {
-
+  const notes = await getAllNotes();
+  console.log(`Getting all the notes`);
+  listNotes(notes);
 })
 .command('find <filter>', 'get matching notes', yargs => {
   return yargs.positional('filter', {
@@ -25,7 +32,13 @@ const argv = yargs(hideBin(process.argv))
     type: 'string'
   })
 }, async (argv) => {
-
+  const note = await findNotes(argv.filter)
+  if(note) {
+    console.log(`Retreving notes:`);
+    console.log(note);
+  } else {
+    console.log(`Could not find note !!`);
+  }
 })
 .command('remove <id>', 'remove a note by id', yargs => {
   return yargs.positional('id', {
@@ -33,7 +46,13 @@ const argv = yargs(hideBin(process.argv))
     description: 'The id of the note you want to remove'
   })
 }, async (argv) => {
+  const removedNoteID = await removeNote(argv.id)
 
+  if(removedNoteID) {
+    console.log(`removing note ${removedNoteID}`);
+  } else {
+    console.log(`Could not find the note id ${argv.id}`);
+  }
 })
 // square prackets [] means it is an optional parameter
 .command('web [port]', 'launch website to see notes', yargs => {
@@ -47,7 +66,8 @@ const argv = yargs(hideBin(process.argv))
 
 })
 .command('clean', 'remove all notes', () => {}, async (argv) => {
-
+  await removeAllNotes()
+  console.log(`All notes have been removed`);
 })
 .demandCommand(1)
 .parse()
