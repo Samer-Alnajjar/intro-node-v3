@@ -10,9 +10,12 @@
     "note": "./index.js"
   },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js"
   },
   "dependencies": {
     "yarn": "^1.22.22"
+  },
+  "devDependencies": {
+    "jest": "^30.3.0"
   }
 }
