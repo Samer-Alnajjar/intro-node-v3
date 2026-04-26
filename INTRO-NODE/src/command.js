@@ -2,6 +2,7 @@ import yargs from 'yargs';
 import { hideBin } from 'yargs/helpers';
 import { newNote, getAllNotes, findNotes, removeNote, removeAllNotes } from './notes.js';
 import {listNotes} from '../../src/utils.js'
+import { start } from './server.js';
 
 const argv = yargs(hideBin(process.argv))
 // angle brackets <> means it is a must have parameter
@@ -63,7 +64,8 @@ const argv = yargs(hideBin(process.argv))
       type: 'number'
     })
 }, async (argv) => {
-
+  const notes = await getAllNotes()
+  start(notes, argv.port)
 })
 .command('clean', 'remove all notes', () => {}, async (argv) => {
   await removeAllNotes()

@@ -13,6 +13,7 @@
     "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js"
   },
   "dependencies": {
+    "open": "^11.0.0",
     "yarn": "^1.22.22"
   },
   "devDependencies": {
